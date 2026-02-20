@@ -106,7 +106,7 @@ export const RightPanel = ({ roomId, onClose, userId }: RightPanelProps) => {
           </p>
         </div>
 
-        <h3 className="font-semibold mb-4">Online Members</h3>
+        <h3 className="font-semibold mb-4">Total Members</h3>
 
         {selectedRoom?.members.map((val, index) => (
           <div key={index} className="space-y-4">

@@ -42,7 +42,7 @@ export const roomApi = createApi({
   tagTypes: ["Room"],
 
   endpoints: (builder) => ({
-    getRooms: builder.query<Room[], void>({
+    getRooms: builder.query<Room[], void | string>({
       query: () => "/room/my-rooms",
       providesTags: ["Room"],
     }),

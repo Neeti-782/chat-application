@@ -2,10 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCreateRoomMutation, useGetRoomsQuery } from "../store/roomSlice";
 import { useLogoutMutation } from "../store/authSlice";
+import { useDebounce } from "../helper/debouncing";
 
 export const useSidebar = () => {
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 500);
   const [logOut] = useLogoutMutation();
-  const { data: rooms = [] } = useGetRoomsQuery();
+  const { data: rooms = [] } = useGetRoomsQuery(debouncedSearch, {
+    skip: debouncedSearch.length > 2,
+  });
   const navigate = useNavigate();
   const [roomName, setRoomName] = useState("");
   const [isGroup, setIsGroup] = useState<boolean>(false);
@@ -43,10 +48,8 @@ export const useSidebar = () => {
   };
 
   const handleRightPanelOpen = (roomId: string) => {
-    console.log("roomId", roomId);
     setSelectedRoomId(roomId);
     setIsRightOpen(true);
-    console.log("roomId", roomId, isRightOpen);
   };
 
   return {
@@ -56,6 +59,8 @@ export const useSidebar = () => {
     isGroup,
     selectedRoomId,
     isRightOpen,
+    search,
+    setSearch,
     setRoomName,
     setIsGroup,
     setOpen,
